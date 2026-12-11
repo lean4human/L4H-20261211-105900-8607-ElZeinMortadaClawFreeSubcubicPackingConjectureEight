@@ -24,6 +24,30 @@
           "value": "这一猜想询问每个最大度至多为三的有限简单无向无爪图是否都有满足下列条件的四色染色。前两个颜色类分别是独立集，第三个颜色类内不同顶点的距离至少为三，第四个颜色类内不同顶点的距离至少为四。"
         }
       },
+      "review": {
+        "boundary_cases": "Vertices of degree zero, one or two cannot center a claw. Empty color classes are allowed, the empty graph has an empty coloring, and unreachable pairs satisfy each finite separation threshold.",
+        "correspondence": {
+          "conclusion": "There exists a coloring whose four labels use strict distance thresholds of one, one, two and three, respectively. The first two labels therefore give separate independent sets.",
+          "correspondence": "Lean labels zero through three correspond to source labels one through four in order. The same-color test selects the corresponding strict threshold on extended shortest path distance.",
+          "definitions": "A simple undirected graph has no induced claw exactly when any three distinct neighbors of a vertex contain an adjacent pair. A packing coloring is an assignment to labeled classes with strict separation inside each class.",
+          "hypotheses": "The target ranges over finite simple undirected graphs, checks that every vertex has degree at most three, and excludes induced claws through the condition on triples of neighbors.",
+          "reviewer": "site-review-pK3r3qUVicFo9zD69BVVPNZJRCw48OTTkDulVyo5aHY",
+          "scope": "The frozen target is the positive universal claim of Conjecture Eight. It applies to disconnected graphs and all admissible graph orders, and its statement specifies no exceptional graph.",
+          "source_statement": "Conjecture Eight in Section Five on page twenty-eight of arXiv version one asserts the four color packing for every claw-free subcubic graph. The paper’s general graph conventions and its packing definition appear on page two."
+        },
+        "dependencies": "The target uses the graph, finite degree, finite type and extended distance definitions provided by Mathlib. The statement requires no packing-coloring theorem as a premise.",
+        "domains": "Vertices form a finite type, the graph is simple and undirected, and adjacency may be taken decidable by classical logic. Any finite graph can be represented by a finite type in the universe used by the target.",
+        "evidence": {
+          "audit_sha256": "77b263bacc47f6ae3225c4f4c51687f059d73c0efb53f944976375229250039c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "aa25f2af874153c4c8d8cbc3238902d91ae605be7450cb50fe33893927a8df22"
+        },
+        "nonvacuity": "The complete graph on four vertices is an admissible input. It has degree three at every vertex and every pair of neighbors of a vertex is adjacent. Its edges show why distinct vertices cannot share an arbitrary label.",
+        "preparer": "site-publication-e66a2e13ef141d3de758bd3f188046596aff7a88",
+        "reviewer": "site-review-pK3r3qUVicFo9zD69BVVPNZJRCw48OTTkDulVyo5aHY",
+        "source_sha256": "9a04e81d709644ba99fdb838cdf85a6693b4fae812225613ca74155832e49733",
+        "target_digest": "b7371c9b023197e898b8d5d983faceeea107576365142142d45aa932d11b77e5"
+      },
       "source": {
         "authors": [
           "Ayman El Zein",
@@ -35,7 +59,7 @@
         "revision": "e66a2e13ef141d3de758bd3f188046596aff7a88",
         "sha256": "9a04e81d709644ba99fdb838cdf85a6693b4fae812225613ca74155832e49733"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b7371c9b023197e898b8d5d983faceeea107576365142142d45aa932d11b77e5"
     }
   }

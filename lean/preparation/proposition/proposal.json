@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The graph $G$ is finite, simple and undirected, and every vertex has degree at most $3$.",
+      "id": "finite-subcubic-domain",
+      "lean_fragment": "∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    (∀ v : V, G.degree v ≤ 3) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Claw-free means that $G$ has no induced subgraph isomorphic to $K_{1,3}$. Equivalently, among any three distinct neighbors of a vertex, some two are adjacent.",
+      "id": "claw-free-hypothesis",
+      "lean_fragment": "∀ v a b c : V, G.Adj v a → G.Adj v b → G.Adj v c →\n      a ≠ b → a ≠ c → b ≠ c → G.Adj a b ∨ G.Adj a c ∨ G.Adj b c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exists a coloring $c\\colon V(G)\\to\\{1,2,3,4\\}$",
+      "id": "existential-color-labels",
+      "lean_fragment": "∃ color : V → Fin 4,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $(s_1,s_2,s_3,s_4)=(1,1,2,3)$, every pair of distinct vertices $u,v$ with $c(u)=c(v)=i$ satisfies $\\operatorname{dist}_G(u,v)>s_i$. The labels $1$ and $2$ are distinct colors with the same distance bound. A color may be unused.",
+      "id": "strict-same-color-thresholds",
+      "lean_fragment": "∃ color : V → Fin 4, ∀ u v : V, u ≠ v → color u = color v →\n      if color u = 3 then (3 : ℕ∞) < G.edist u v\n      else if color u = 2 then (2 : ℕ∞) < G.edist u v\n      else (1 : ℕ∞) < G.edist u v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The distance is the length of a shortest path in $G$, taken as $+\\infty$ for vertices in different components.",
+      "id": "extended-graph-distance",
+      "lean_fragment": "(3 : ℕ∞) < G.edist u v\n      else if color u = 2 then (2 : ℕ∞) < G.edist u v\n      else (1 : ℕ∞) < G.edist u v",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e66a2e13ef141d3de758bd3f188046596aff7a88",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement represents every finite simple undirected graph of maximum degree at most three without an induced claw. It requires a coloring with four available labels and checks the distance between distinct vertices of each color.",
+      "credit": "Ayman El Zein and Maidoun Mortada jointly posed Conjecture Eight on page twenty-eight of the first version of their 2026 preprint on local girth and packing coloring of saturated subcubic graphs.",
+      "motivation": "The preprint studies how short cycles and adjacency between degree three vertices affect packing colorings. Conjecture Eight asks whether the absence of induced claws suffices for a four color packing with two independent classes and minimum distances of three and four in the other two classes.",
+      "statement": "Every finite claw-free subcubic graph $G$ admits a $(1,1,2,3)$-packing coloring. More precisely, there exists a coloring $c\\colon V(G)\\to\\{1,2,3,4\\}$ such that, with $(s_1,s_2,s_3,s_4)=(1,1,2,3)$, every pair of distinct vertices $u,v$ with $c(u)=c(v)=i$ satisfies $\\operatorname{dist}_G(u,v)>s_i$. The labels $1$ and $2$ are distinct colors with the same distance bound. A color may be unused.",
+      "title": "El Zein and Mortada’s four-color packing conjecture for claw-free subcubic graphs"
+    },
+    "zh": {
+      "contribution": "形式化命题覆盖所有最大度至多为三且无诱导爪的有限简单无向图，要求存在四个可用标签的染色，并逐类检查不同顶点之间的距离。",
+      "credit": "Ayman El Zein 与 Maidoun Mortada 在二〇二六年关于局部围长与饱和次三次图填充染色的预印本第一版第二十八页共同提出猜想八。",
+      "motivation": "论文研究短环及三度顶点之间的邻接关系如何影响填充染色。猜想八询问无诱导爪是否足以保证一种四色填充染色，其中两个颜色类分别为独立集，另外两个颜色类内不同顶点的距离分别至少为三和四。",
+      "statement": "每个有限无爪次三次图 $G$ 都有一个 $(1,1,2,3)$-填充染色。具体地，存在染色 $c\\colon V(G)\\to\\{1,2,3,4\\}$，令 $(s_1,s_2,s_3,s_4)=(1,1,2,3)$，则对任意满足 $c(u)=c(v)=i$ 的两个不同顶点 $u,v$，都有 $\\operatorname{dist}_G(u,v)>s_i$。标签 $1$ 和 $2$ 是两种不同的颜色，但有相同的距离下界。允许某些颜色未被使用。",
+      "title": "El Zein 与 Mortada 关于无爪次三次图的四色填充染色猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-105900-8607-ElZeinMortadaClawFreeSubcubicPackingConjectureEight",
+  "review_scope": {
+    "boundary_cases": "Vertices of degree zero, one or two cannot center a claw. Empty color classes are allowed, the empty graph has an empty coloring, and unreachable pairs satisfy each finite separation threshold.",
+    "correspondence": {
+      "conclusion": "There exists a coloring whose four labels use strict distance thresholds of one, one, two and three, respectively. The first two labels therefore give separate independent sets.",
+      "correspondence": "Lean labels zero through three correspond to source labels one through four in order. The same-color test selects the corresponding strict threshold on extended shortest path distance.",
+      "definitions": "A simple undirected graph has no induced claw exactly when any three distinct neighbors of a vertex contain an adjacent pair. A packing coloring is an assignment to labeled classes with strict separation inside each class.",
+      "hypotheses": "The target ranges over finite simple undirected graphs, checks that every vertex has degree at most three, and excludes induced claws through the condition on triples of neighbors.",
+      "reviewer": "site-review-pK3r3qUVicFo9zD69BVVPNZJRCw48OTTkDulVyo5aHY",
+      "scope": "The frozen target is the positive universal claim of Conjecture Eight. It applies to disconnected graphs and all admissible graph orders, and its statement specifies no exceptional graph.",
+      "source_statement": "Conjecture Eight in Section Five on page twenty-eight of arXiv version one asserts the four color packing for every claw-free subcubic graph. The paper’s general graph conventions and its packing definition appear on page two."
+    },
+    "dependencies": "The target uses the graph, finite degree, finite type and extended distance definitions provided by Mathlib. The statement requires no packing-coloring theorem as a premise.",
+    "domains": "Vertices form a finite type, the graph is simple and undirected, and adjacency may be taken decidable by classical logic. Any finite graph can be represented by a finite type in the universe used by the target.",
+    "nonvacuity": "The complete graph on four vertices is an admissible input. It has degree three at every vertex and every pair of neighbors of a vertex is adjacent. Its edges show why distinct vertices cannot share an arbitrary label.",
+    "preparer": "site-publication-e66a2e13ef141d3de758bd3f188046596aff7a88",
+    "reviewer": "site-review-pK3r3qUVicFo9zD69BVVPNZJRCw48OTTkDulVyo5aHY",
+    "source_sha256": "9a04e81d709644ba99fdb838cdf85a6693b4fae812225613ca74155832e49733",
+    "target_digest": "b7371c9b023197e898b8d5d983faceeea107576365142142d45aa932d11b77e5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ayman El Zein",
+      "Maidoun Mortada"
+    ],
+    "locator": "Section Five, Sharpness of the Results and Open Problems, Conjecture Eight, page twenty-eight",
+    "path": "README.md",
+    "prior_credit": "Ayman El Zein and Maidoun Mortada jointly posed Conjecture Eight in the first version of their preprint.",
+    "revision": "e66a2e13ef141d3de758bd3f188046596aff7a88",
+    "sha256": "9a04e81d709644ba99fdb838cdf85a6693b4fae812225613ca74155832e49733"
+  },
+  "source_digest": "9a04e81d709644ba99fdb838cdf85a6693b4fae812225613ca74155832e49733",
+  "sources": {
+    "README.md": {
+      "sha256": "9a04e81d709644ba99fdb838cdf85a6693b4fae812225613ca74155832e49733"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    (∀ v : V, G.degree v ≤ 3) →\n    (∀ v a b c : V, G.Adj v a → G.Adj v b → G.Adj v c →\n      a ≠ b → a ≠ c → b ≠ c → G.Adj a b ∨ G.Adj a c ∨ G.Adj b c) →\n    ∃ color : V → Fin 4, ∀ u v : V, u ≠ v → color u = color v →\n      if color u = 3 then (3 : ℕ∞) < G.edist u v\n      else if color u = 2 then (2 : ℕ∞) < G.edist u v\n      else (1 : ℕ∞) < G.edist u v\n",
+    "state": "preparing",
+    "target_digest": "b7371c9b023197e898b8d5d983faceeea107576365142142d45aa932d11b77e5"
+  },
+  "target_id": "proposition"
+}

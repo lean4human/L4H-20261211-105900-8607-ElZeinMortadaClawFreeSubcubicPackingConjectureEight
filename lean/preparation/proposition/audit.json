@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The degree bound includes isolated vertices and applies vacuously to the empty vertex type. It does not require a vertex of degree three.",
+      "clause": "finite-subcubic-domain",
+      "conclusion": "The domain admits all finite simple undirected graphs of maximum degree at most three, subject to the separate claw condition in the target.",
+      "definitions": "Fintype supplies a finite vertex set. SimpleGraph enforces symmetric and irreflexive adjacency, and the pointwise degree bound expresses subcubicity.",
+      "dependencies": "The clause uses Mathlib’s SimpleGraph and degree definitions with finite vertices and decidable adjacency. No coloring theorem is used here.",
+      "hypotheses": "Each vertex degree is at most three. The decidable adjacency instance supports the degree computation and exists classically for every graph.",
+      "nonvacuity": "The four-vertex complete graph meets the degree bound with equality at every vertex, so graphs with degree three are included.",
+      "quantifiers": "The universal binders range over the finite vertex type and every simple graph on it. The degree condition quantifies over each vertex.",
+      "scope_and_credit": "The finite, simple and undirected convention and the subcubic degree bound are both stated by El Zein and Mortada on page two of version one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The premise is vacuous at vertices of degree below three. At degree three it holds exactly when the center belongs to a triangle.",
+      "clause": "claw-free-hypothesis",
+      "conclusion": "The disjunction asserts that some pair of leaves is adjacent, which rules out the induced claw for every potential center and triple.",
+      "definitions": "The center has three incident edges to the leaves. In a simple graph the leaves and center induce a claw exactly when there is no edge between leaves.",
+      "dependencies": "The equivalence uses symmetric, irreflexive adjacency and the adjacency pattern of the induced star on four vertices.",
+      "hypotheses": "The three adjacency premises and all three leaf inequalities identify the potential claw. Irreflexivity already makes each leaf distinct from the center.",
+      "nonvacuity": "A three-leaf star satisfies the degree bound and fails this hypothesis. The degree-three vertex in a triangle with an attached pendant edge satisfies it.",
+      "quantifiers": "For every proposed center and every triple of vertices, the condition is imposed when all three vertices are distinct neighbors of the center.",
+      "scope_and_credit": "Claw freedom is explicit in the authors’ Conjecture Eight on page twenty-eight. Page three gives the triangle characterization for cubic graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Any label may have empty fiber. A one-vertex graph can use a single label and the empty graph has the empty function.",
+      "clause": "existential-color-labels",
+      "conclusion": "The target requires a single eligible coloring of the whole graph. Source labels one through four correspond to Lean labels zero through three.",
+      "definitions": "A total function from the vertex set to four labels gives four pairwise disjoint fibers that cover the vertex set.",
+      "dependencies": "The clause depends on the finite four-element type and function fibers. The separation constraints are imposed explicitly by the rest of the target.",
+      "hypotheses": "The function is required for an arbitrary graph meeting the finite simple graph, degree and claw conditions. No additional hypothesis is placed on the function’s range.",
+      "nonvacuity": "A graph with at least one vertex must assign a label to each vertex, and the later pair condition restricts which assignments witness the existential.",
+      "quantifiers": "The coloring function is existentially quantified after the universal graph inputs and their hypotheses, so each admissible graph may have its own coloring.",
+      "scope_and_credit": "The four available labels come from the four positions of the sequence in the statement posed by El Zein and Mortada.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty and singleton fibers have no eligible pairs. At distance equal to the threshold the inequality fails, and distance one more than the threshold passes.",
+      "clause": "strict-same-color-thresholds",
+      "conclusion": "The target compares each finite threshold with the graph distance using strict less-than, which is the source’s strict greater-than in reverse operand order.",
+      "definitions": "Labels zero and one each use threshold one, label two uses threshold two, and label three uses threshold three, in the source order.",
+      "dependencies": "The comparisons are over the extended natural distance. The finite index has exactly the two distinguished labels and the two labels covered by the final branch.",
+      "hypotheses": "Only distinct same-label pairs trigger the clause. Its condition does not compare distances between vertices of different colors.",
+      "nonvacuity": "Adjacent distinct vertices fail every same-color threshold. A pair at distance three may share the third source label and may not share the fourth.",
+      "quantifiers": "Every ordered pair of vertices is tested. The distance bound becomes an obligation when the two vertices are distinct and have the same label.",
+      "scope_and_credit": "Page two of version one supplies the strict same-class definition, and Conjecture Eight on page twenty-eight supplies the four thresholds.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Two isolated vertices can receive the same label because their distance is infinite. A vertex paired with itself is excluded by distinctness.",
+      "clause": "extended-graph-distance",
+      "conclusion": "In different components the distance exceeds every finite threshold. Within a component the comparison gives exactly the packing inequality for path length.",
+      "definitions": "Extended graph distance measures shortest path length for reachable vertices and takes the infinite value when there is no path.",
+      "dependencies": "The Lean term uses Mathlib’s extended graph distance and extended naturals, which retain the distinction between a zero distance and an unreachable pair.",
+      "hypotheses": "The domain includes graphs with several components. Distinctness and color equality are the only premises before testing a pair’s distance.",
+      "nonvacuity": "The infinite value permits reuse of labels across components, while a reachable same-color pair still has to meet its actual finite distance bound.",
+      "quantifiers": "The distance convention is applied to every distinct pair of vertices assigned a common label, including pairs in different components.",
+      "scope_and_credit": "The distance inequality is the authors’ packing definition on page two. The extended-distance convention applies that definition to the disconnected graphs in scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "aa25f2af874153c4c8d8cbc3238902d91ae605be7450cb50fe33893927a8df22",
+  "repository": "lean4human/L4H-20261211-105900-8607-ElZeinMortadaClawFreeSubcubicPackingConjectureEight",
+  "reviewer_operation": "site-review-pK3r3qUVicFo9zD69BVVPNZJRCw48OTTkDulVyo5aHY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture Eight is a single positive universal statement in the first version of the paper. Its graph conventions on page two, the claw-free hypothesis in the numbered conjecture, and the four labeled packing thresholds account for every premise and the full existential conclusion. The target applies the required strict bound to all distinct same-color pairs and uses extended shortest path distance, so disconnected inputs retain the usual componentwise interpretation. The neighboring conjectures and the theorem with a saturation restriction are separate statements.",
+  "source_digest": "9a04e81d709644ba99fdb838cdf85a6693b4fae812225613ca74155832e49733",
+  "target_id": "proposition"
+}
